@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&family=Inter+Tight:wght@400;500;550;600;650&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>
   /* ---- HERO ---- */
   #hero { padding: 156px 0 0; position: relative; overflow: hidden; }
@@ -71,10 +71,6 @@
     padding-left: 20px; border-left: 1px solid rgba(210,176,114,0.45);
   }
   #hero .lede strong { display: block; margin-bottom: 8px; color: #F4F2EC; font-weight: 550; font-size: 1.08em; letter-spacing: -0.015em; line-height: 1.45; }
-  .hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-bottom: 26px; }
-  .hero-top .hero-badge { margin-bottom: 0; }
-  #hero .mkt-line { display: block; margin-top: 14px; font-size: 0.94em; line-height: 1.6; }
-  #hero .mkt-line .tag { font-family: var(--ff-m); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-lt); margin-right: 8px; }
   .chat-foot a { color: var(--gold-lt); text-underline-offset: 3px; }
   .section .mkt-link { color: var(--gold); }
   .phone .chat { box-shadow: none; border-color: transparent; }
@@ -236,11 +232,6 @@
 <nav>
   <div class="nav-inner">
     <a href="#" class="wordmark" aria-label="Everrun home">everrun<span class="wm-dot">.</span></a>
-    <div class="mkt" role="group" aria-label="Choose your market">
-      <button type="button" data-set-market="sg" aria-pressed="false" aria-label="Singapore"><span class="full">Singapore</span><span class="abbr">SG</span></button>
-      <span class="mkt-sep" aria-hidden="true">|</span>
-      <button type="button" data-set-market="dubai" aria-pressed="false">Dubai</button>
-    </div>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
     <ul class="nav-links">
       <li><a href="#conversation">See it work</a></li>
@@ -257,52 +248,29 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="hero-top fi">
-          <p class="hero-badge">AI for property agents</p>
-          <div class="mkt" role="group" aria-label="Choose your market">
-            <button type="button" data-set-market="sg" aria-pressed="false">Singapore</button>
-            <span class="mkt-sep" aria-hidden="true">|</span>
-            <button type="button" data-set-market="dubai" aria-pressed="false">Dubai</button>
-          </div>
-        </div>
+        <p class="hero-badge fi">AI for property agents</p>
         <h1 class="fi">Works your leads like a <span class="serif">seasoned agent.</span></h1>
-        <p class="lede fi"><strong>An AI agent that answers your buyers the way you would.</strong>It replies to buyers and tenants on your own WhatsApp, 24/7 and in your voice. It qualifies them, holds your asking price and books viewings into your calendar. Offers and negotiation come to you.<span class="mkt-line" data-show="neutral sg"><span class="tag">Singapore</span>It checks MOP and whether they're selling first, and works out stamp duty.</span><span class="mkt-line" data-show="neutral dubai"><span class="tag">Dubai</span>It explains off-plan vs ready and payment plans, handles Golden Visa questions, asks cash or mortgage, and keeps every budget in AED.</span></p>
+        <p class="lede fi"><strong>An AI agent that answers your buyers the way you would.</strong>It replies to buyers and tenants on your own WhatsApp, 24/7 and in your voice. It qualifies them, holds your asking price and books viewings into your calendar. Offers and negotiation come to you.</p>
         <div class="actions fi">
           <a href="https://wa.me/6589771923?text=Hi%20Everrun%2C%20I%27m%20a%20property%20agent%20and%20I%27d%20like%20a%20demo%20of%20the%20AI%20agent." data-wa class="btn btn-gold">Book a demo <span class="arr">&rarr;</span></a>
           <a href="#conversation" class="btn btn-ghost"><span data-show="neutral sg">Read a real chat</span><span data-show="dubai">See an example chat</span></a>
         </div>
       </div>
 
-      <!-- Singapore chat (also shown in the neutral version) -->
-      <div class="chat fi" data-show="neutral sg" aria-label="Test conversation between a buyer and the AI agent, Singapore">
+      <!-- Generic example chat (no market details). Not a real conversation. -->
+      <div class="chat fi" aria-label="Example conversation between a buyer and the AI agent">
         <div class="chat-head">
           <span class="chat-av" aria-hidden="true">A</span>
-          <div><b>Alex Tan &middot; Property Agent</b><small>Replies by Everrun</small></div>
+          <div><b>Alex &middot; Property Agent</b><small>Replies by Everrun</small></div>
           <span class="live">Online</span>
         </div>
         <div class="chat-body">
-          <div class="bub out">Hi, is the 2-bed near Dakota still available?<time>6:47 pm</time></div>
-          <div class="bub in">Hi, yes, it's still available. Brand-new 99-year leasehold 2-bed, 2-bath plus study, 775 sqft, asking S$2.3m. Dakota MRT is about a 5-minute walk, with two primary schools within 1km. I can show you around Tue at 6:30pm or Wed at 12:30pm. Would either suit you?<time>6:48 pm</time></div>
-          <div class="bub out">Maybe, but first, we're a family of 4 upgrading from an HDB in Tampines. Is it suitable for us?<time>6:48 pm</time></div>
-          <div class="bub in">It could work for four if the kids are happy sharing a bedroom, though it may feel tight as they get older. Have you completed your HDB's MOP? And are you planning to sell your Tampines flat before buying, or buy first?<time>6:49 pm</time></div>
+          <div class="bub out">Hi, is the 2-bed on your listing still available?<time>11:02 pm</time></div>
+          <div class="bub in">Hi, yes, it's still available. 2-bed, 2-bath, 850 sqft on a high floor, about a 5-minute walk to the station, with a supermarket downstairs. I can show you around Thu at 7pm or Sat at 11am. Would either suit you?<time>11:02 pm</time></div>
+          <div class="bub out">Sat could work. What's the lowest the owner will take?<time>11:03 pm</time></div>
+          <div class="bub in">I don't want to guess what the owner would accept. What figure would you be comfortable offering? I can put it to them. And is this for you to live in, or to rent out?<time>11:03 pm</time></div>
         </div>
-        <div class="chat-foot"><span data-show="sg">From a test chat with our prototype. Names removed.</span><span data-show="neutral">Singapore example, from a test chat with our prototype. <button type="button" class="mkt-link" data-set-market="dubai">See a Dubai example &rarr;</button></span></div>
-      </div>
-
-      <!-- Dubai chat. Illustrative example, not a real conversation. Figures come from DUBAI_FACTS in assets/site.js. -->
-      <div class="chat fi" data-show="dubai" aria-label="Example conversation between a buyer and the AI agent, Dubai">
-        <div class="chat-head">
-          <span class="chat-av" aria-hidden="true">A</span>
-          <div><b>Alex &middot; Property Consultant</b><small>Replies by Everrun</small></div>
-          <span class="live">Online</span>
-        </div>
-        <div class="chat-body">
-          <div class="bub out">Hi, is the 1-bed in Dubai Marina still available?<time>7:12 pm</time></div>
-          <div class="bub in">Hi, yes, it's still available. Ready 1-bed, <span data-fact="marinaSize"></span> sqft on a high floor with a full marina view, asking <span data-fact="marinaPrice"></span>. Service charge is about <span data-fact="marinaServiceCharge"></span> a year. It's vacant, so you could move in or rent it out straight after transfer. I can show you around Thu at 6:30pm or Sat at 11am. Would either suit you?<time>7:13 pm</time></div>
-          <div class="bub out">Sat could work. Is the price negotiable?<time>7:13 pm</time></div>
-          <div class="bub in">The asking price is <span data-fact="marinaPrice"></span>, and I don't want to guess what the owner would accept. I can put any offer to them. Will you be buying with cash or a mortgage?<time>7:14 pm</time></div>
-        </div>
-        <div class="chat-foot">Example conversation. Listing and figures are illustrative.</div>
+        <div class="chat-foot">Example conversation.</div>
       </div>
     </div>
 
@@ -556,6 +524,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>

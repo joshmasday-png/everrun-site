@@ -16,11 +16,6 @@ const DUBAI_FACTS = {
   // Example listings used in the Dubai sample chats. These are ILLUSTRATIVE,
   // not real listings (not fact-checked; they're labelled as examples on the page).
   examples: {
-    marina: {                    // hero chat: ready 1-bed in Dubai Marina
-      priceAED: 1650000,
-      sizeSqft: 780,
-      serviceChargePerSqftAED: 18
-    },
     jvc: {                       // "One buyer" chat: off-plan 1-bed in JVC
       priceAED: 950000,
       sizeSqft: 720,
@@ -33,7 +28,7 @@ const DUBAI_FACTS = {
 
 (function () {
   // ---- Fill Dubai facts into the page ----
-  const F = DUBAI_FACTS, M = F.examples.marina, J = F.examples.jvc;
+  const F = DUBAI_FACTS, J = F.examples.jvc;
   const num = n => Math.round(n).toLocaleString('en-US');
   const aedShort = n => n >= 1e6 ? 'AED ' + +(n / 1e6).toFixed(2) + 'm' : 'AED ' + +(n / 1e3).toFixed(0) + 'k';
   const FACT_TEXT = {
@@ -44,10 +39,6 @@ const DUBAI_FACTS = {
     goldenVisaMin: () => 'AED ' + num(F.goldenVisaMinAED / 1e6) + ' million',
     rentCheques: () => F.rentChequesTypical,
     tenancyRegistration: () => F.tenancyRegistration,
-    marinaPrice: () => aedShort(M.priceAED),
-    marinaSize: () => num(M.sizeSqft),
-    marinaServiceCharge: () => 'AED ' + num(Math.round(M.sizeSqft * M.serviceChargePerSqftAED / 500) * 500),
-    marinaServiceChargePerSqft: () => 'AED ' + M.serviceChargePerSqftAED,
     jvcPrice: () => aedShort(J.priceAED),
     jvcSize: () => num(J.sizeSqft),
     jvcHandover: () => J.handover,
