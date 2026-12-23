@@ -74,8 +74,12 @@ const DUBAI_FACTS = {
   function setMarket(m, fromUser) {
     if (m !== 'sg' && m !== 'dubai') m = 'neutral';
     root.setAttribute('data-market', m);
-    document.querySelectorAll('[data-set-market]').forEach(b => {
-      if (b.closest('.mkt')) b.setAttribute('aria-pressed', String(b.dataset.setMarket === m));
+    document.querySelectorAll('.mkt').forEach(sw => {
+      // A switch with data-neutral-as="sg" shows Singapore as selected in the neutral version,
+      // because the content next to it is the Singapore example.
+      const shown = (m === 'neutral' && sw.dataset.neutralAs) || m;
+      sw.querySelectorAll('[data-set-market]').forEach(b =>
+        b.setAttribute('aria-pressed', String(b.dataset.setMarket === shown)));
     });
     document.querySelectorAll('a[data-wa]').forEach(a => {
       a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT[m]);
@@ -95,8 +99,14 @@ const DUBAI_FACTS = {
   document.querySelectorAll('[data-set-market]').forEach(b => b.addEventListener('click', () => {
     const want = b.dataset.setMarket;
     // Clicking the market that's already selected goes back to the neutral version.
-    const inSwitch = !!b.closest('.mkt');
-    setMarket(inSwitch && root.getAttribute('data-market') === want ? 'neutral' : want, true);
+    const sw = b.closest('.mkt');
+    if (sw && b.getAttribute('aria-pressed') === 'true') {
+      // Already showing this market. Switches with data-neutral-as stay put; others go back to neutral.
+      if (sw.dataset.neutralAs) return;
+      setMarket('neutral', true);
+      return;
+    }
+    setMarket(want, true);
   }));
   setMarket(root.getAttribute('data-market'), false);
 

@@ -80,6 +80,11 @@
   .phone .chat { box-shadow: none; border-color: transparent; }
   .rent-note { margin-top: 32px; padding: 22px 24px; border: 1px solid var(--rule); border-radius: 12px; font-size: 16px; color: var(--muted); }
   .rent-note b { color: var(--ink); font-weight: 600; }
+  .label-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; margin-bottom: 22px; }
+  .sec-head .label-row .label { margin-bottom: 0; }
+  .mkt-sec { border-color: rgba(18,19,22,0.35); background: var(--white); padding: 4px; }
+  .mkt-sec button { font-size: 13px; padding: 10px 16px; color: var(--ink); }
+  @media (max-width: 420px) { .mkt-sec button { font-size: 12px; padding: 9px 12px; } }
 
   .hero-stats {
     margin-top: 104px; border-top: 1px solid var(--rule-night);
@@ -314,7 +319,14 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="fi">
-        <p class="label">See it work</p>
+        <div class="label-row">
+          <p class="label">See it work</p>
+          <div class="mkt mkt-sec" role="group" aria-label="Show the Singapore or Dubai example" data-neutral-as="sg">
+            <button type="button" data-set-market="sg" aria-pressed="false">Singapore</button>
+            <span class="mkt-sep" aria-hidden="true">|</span>
+            <button type="button" data-set-market="dubai" aria-pressed="false">Dubai</button>
+          </div>
+        </div>
         <h2>One buyer, <span class="serif">three minutes</span></h2>
       </div>
       <p class="fi"><span data-show="neutral sg">A WhatsApp test chat with our prototype, from the first question to a booked viewing. Alongside it: what an experienced agent would notice.</span><span data-show="dubai">An example Dubai off-plan enquiry, from the first question to a booked viewing. Alongside it: what an experienced agent would notice.</span></p>
@@ -544,6 +556,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 </body>
 </html>
