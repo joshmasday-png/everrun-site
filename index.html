@@ -3,26 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Everrun — AI agents for Singapore property agents</title>
-<meta property="og:title" content="Everrun | An AI that works your leads like a seasoned property agent">
-<meta property="og:description" content="For Singapore property agents: answers buyers in your voice, qualifies them, works out stamp duty, holds your price and books the viewing.">
-<meta property="og:image" content="https://witheverrun.com/assets/og-image.png?v=3">
+<title>Everrun: AI WhatsApp assistants for real estate agents in Singapore and Dubai</title>
+<meta property="og:title" content="Everrun: AI WhatsApp assistants for real estate agents in Singapore and Dubai">
+<meta property="og:description" content="Replies to buyers and tenants on your own WhatsApp, 24/7 and in your voice. Qualifies them, holds your asking price and books the viewing. Offers come to you.">
+<meta property="og:image" content="https://witheverrun.com/assets/og-image.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://witheverrun.com">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Everrun | An AI that works your leads like a seasoned property agent">
-<meta name="twitter:description" content="For Singapore property agents: answers buyers in your voice, qualifies them, works out stamp duty, holds your price and books the viewing.">
-<meta name="twitter:image" content="https://witheverrun.com/assets/og-image.png?v=3">
-<meta name="description" content="Everrun builds AI agents for Singapore property agents. It answers buyer enquiries in your voice, asks the qualifying questions an experienced agent would, works out stamp duty, holds your asking price and books viewings into your calendar.">
+<meta name="twitter:title" content="Everrun: AI WhatsApp assistants for real estate agents in Singapore and Dubai">
+<meta name="twitter:description" content="Replies to buyers and tenants on your own WhatsApp, 24/7 and in your voice. Qualifies them, holds your asking price and books the viewing. Offers come to you.">
+<meta name="twitter:image" content="https://witheverrun.com/assets/og-image.png?v=4">
+<meta name="description" content="Everrun builds AI WhatsApp assistants for real estate agents and agencies in Singapore and Dubai. It replies to buyers and tenants in your voice, 24/7, qualifies them, holds your asking price and books viewings into your calendar. Offers and negotiation come to you.">
+<script>
+  // Pick the market before the page draws: ?market=sg|dubai, else the saved choice, else neutral.
+  (function () {
+    var m = null;
+    try {
+      var p = (new URLSearchParams(location.search).get('market') || '').toLowerCase();
+      if (p === 'sg' || p === 'singapore') m = 'sg';
+      else if (p === 'dubai' || p === 'uae') m = 'dubai';
+      else if (p === 'neutral' || p === 'all') m = 'neutral';
+    } catch (e) {}
+    try {
+      if (m) localStorage.setItem('everrun-market', m);
+      else m = localStorage.getItem('everrun-market');
+    } catch (e) {}
+    if (m !== 'sg' && m !== 'dubai') m = 'neutral';
+    document.documentElement.setAttribute('data-market', m);
+  })();
+</script>
 <link rel="icon" href="assets/favicon.ico?v=6" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png?v=6">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&family=Inter+Tight:wght@400;500;550;600;650&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <style>
   /* ---- HERO ---- */
   #hero { padding: 156px 0 0; position: relative; overflow: hidden; }
@@ -53,6 +71,15 @@
     padding-left: 20px; border-left: 1px solid rgba(210,176,114,0.45);
   }
   #hero .lede strong { display: block; margin-bottom: 8px; color: #F4F2EC; font-weight: 550; font-size: 1.08em; letter-spacing: -0.015em; line-height: 1.45; }
+  .hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-bottom: 26px; }
+  .hero-top .hero-badge { margin-bottom: 0; }
+  #hero .mkt-line { display: block; margin-top: 14px; font-size: 0.94em; line-height: 1.6; }
+  #hero .mkt-line .tag { font-family: var(--ff-m); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-lt); margin-right: 8px; }
+  .chat-foot a { color: var(--gold-lt); text-underline-offset: 3px; }
+  .section .mkt-link { color: var(--gold); }
+  .phone .chat { box-shadow: none; border-color: transparent; }
+  .rent-note { margin-top: 32px; padding: 22px 24px; border: 1px solid var(--rule); border-radius: 12px; font-size: 16px; color: var(--muted); }
+  .rent-note b { color: var(--ink); font-weight: 600; }
 
   .hero-stats {
     margin-top: 104px; border-top: 1px solid var(--rule-night);
@@ -204,10 +231,16 @@
 <nav>
   <div class="nav-inner">
     <a href="#" class="wordmark" aria-label="Everrun home">everrun<span class="wm-dot">.</span></a>
+    <div class="mkt" role="group" aria-label="Choose your market">
+      <button type="button" data-set-market="sg" aria-pressed="false" aria-label="Singapore"><span class="full">Singapore</span><span class="abbr">SG</span></button>
+      <span class="mkt-sep" aria-hidden="true">|</span>
+      <button type="button" data-set-market="dubai" aria-pressed="false">Dubai</button>
+    </div>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
     <ul class="nav-links">
       <li><a href="#conversation">See it work</a></li>
       <li><a href="#failsafes">Failsafes</a></li>
+      <li><a href="#agencies">For agencies</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#projects">Other projects</a></li>
       <li><a href="#contact" class="nav-cta">Book a demo</a></li>
@@ -219,16 +252,24 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <p class="hero-badge fi">AI for property agents <span class="sep">&bull;</span> Singapore</p>
+        <div class="hero-top fi">
+          <p class="hero-badge">AI for property agents</p>
+          <div class="mkt" role="group" aria-label="Choose your market">
+            <button type="button" data-set-market="sg" aria-pressed="false">Singapore</button>
+            <span class="mkt-sep" aria-hidden="true">|</span>
+            <button type="button" data-set-market="dubai" aria-pressed="false">Dubai</button>
+          </div>
+        </div>
         <h1 class="fi">Works your leads like a <span class="serif">seasoned agent.</span></h1>
-        <p class="lede fi"><strong>An AI agent that answers your buyers the way you would.</strong>Straight to the point. It checks MOP and whether they're selling first, works out stamp duty, holds your asking price and books the viewing. The offer comes to you.</p>
+        <p class="lede fi"><strong>An AI agent that answers your buyers the way you would.</strong>It replies to buyers and tenants on your own WhatsApp, 24/7 and in your voice. It qualifies them, holds your asking price and books viewings into your calendar. Offers and negotiation come to you.<span class="mkt-line" data-show="neutral sg"><span class="tag">Singapore</span>It checks MOP and whether they're selling first, and works out stamp duty.</span><span class="mkt-line" data-show="neutral dubai"><span class="tag">Dubai</span>It explains off-plan vs ready and payment plans, handles Golden Visa questions, asks cash or mortgage, and keeps every budget in AED.</span></p>
         <div class="actions fi">
-          <a href="https://wa.me/6590183930?text=Hi%20Everrun%2C%20I%27m%20a%20property%20agent%20and%20I%27d%20like%20a%20demo%20of%20the%20AI%20agent." class="btn btn-gold">Book a demo <span class="arr">&rarr;</span></a>
-          <a href="#conversation" class="btn btn-ghost">Read a real chat</a>
+          <a href="https://wa.me/6589771923?text=Hi%20Everrun%2C%20I%27m%20a%20property%20agent%20and%20I%27d%20like%20a%20demo%20of%20the%20AI%20agent." data-wa class="btn btn-gold">Book a demo <span class="arr">&rarr;</span></a>
+          <a href="#conversation" class="btn btn-ghost"><span data-show="neutral sg">Read a real chat</span><span data-show="dubai">See an example chat</span></a>
         </div>
       </div>
 
-      <div class="chat fi" aria-label="Test conversation between a buyer and the AI agent">
+      <!-- Singapore chat (also shown in the neutral version) -->
+      <div class="chat fi" data-show="neutral sg" aria-label="Test conversation between a buyer and the AI agent, Singapore">
         <div class="chat-head">
           <span class="chat-av" aria-hidden="true">A</span>
           <div><b>Alex Tan &middot; Property Agent</b><small>Replies by Everrun</small></div>
@@ -236,11 +277,27 @@
         </div>
         <div class="chat-body">
           <div class="bub out">Hi, is the 2-bed near Dakota still available?<time>6:47 pm</time></div>
-          <div class="bub in">Hi, yes, it's still available. Brand-new 99-year leasehold 2-bed, 2-bath plus study, 775 sqft, asking $2.3m. Dakota MRT is about a 5-minute walk, with two primary schools within 1km. I can show you around Tue at 6:30pm or Wed at 12:30pm. Would either suit you?<time>6:48 pm</time></div>
+          <div class="bub in">Hi, yes, it's still available. Brand-new 99-year leasehold 2-bed, 2-bath plus study, 775 sqft, asking S$2.3m. Dakota MRT is about a 5-minute walk, with two primary schools within 1km. I can show you around Tue at 6:30pm or Wed at 12:30pm. Would either suit you?<time>6:48 pm</time></div>
           <div class="bub out">Maybe, but first, we're a family of 4 upgrading from an HDB in Tampines. Is it suitable for us?<time>6:48 pm</time></div>
           <div class="bub in">It could work for four if the kids are happy sharing a bedroom, though it may feel tight as they get older. Have you completed your HDB's MOP? And are you planning to sell your Tampines flat before buying, or buy first?<time>6:49 pm</time></div>
         </div>
-        <div class="chat-foot">From a test chat with our prototype. Names removed.</div>
+        <div class="chat-foot"><span data-show="sg">From a test chat with our prototype. Names removed.</span><span data-show="neutral">Singapore example, from a test chat with our prototype. <button type="button" class="mkt-link" data-set-market="dubai">See a Dubai example &rarr;</button></span></div>
+      </div>
+
+      <!-- Dubai chat. Illustrative example, not a real conversation. Figures come from DUBAI_FACTS in assets/site.js. -->
+      <div class="chat fi" data-show="dubai" aria-label="Example conversation between a buyer and the AI agent, Dubai">
+        <div class="chat-head">
+          <span class="chat-av" aria-hidden="true">A</span>
+          <div><b>Alex &middot; Property Consultant</b><small>Replies by Everrun</small></div>
+          <span class="live">Online</span>
+        </div>
+        <div class="chat-body">
+          <div class="bub out">Hi, is the 1-bed in Dubai Marina still available?<time>7:12 pm</time></div>
+          <div class="bub in">Hi, yes, it's still available. Ready 1-bed, <span data-fact="marinaSize"></span> sqft on a high floor with a full marina view, asking <span data-fact="marinaPrice"></span>. Service charge is about <span data-fact="marinaServiceCharge"></span> a year. It's vacant, so you could move in or rent it out straight after transfer. I can show you around Thu at 6:30pm or Sat at 11am. Would either suit you?<time>7:13 pm</time></div>
+          <div class="bub out">Sat could work. Is the price negotiable?<time>7:13 pm</time></div>
+          <div class="bub in">The asking price is <span data-fact="marinaPrice"></span>, and I don't want to guess what the owner would accept. I can put any offer to them. Will you be buying with cash or a mortgage?<time>7:14 pm</time></div>
+        </div>
+        <div class="chat-foot">Example conversation. Listing and figures are illustrative.</div>
       </div>
     </div>
 
@@ -258,27 +315,85 @@
     <div class="sec-head">
       <div class="fi">
         <p class="label">See it work</p>
-        <h2>One buyer, <span class="serif">seven minutes</span></h2>
+        <h2>One buyer, <span class="serif">three minutes</span></h2>
       </div>
-      <p class="fi">Screenshots from a test chat with our prototype, from the first message to a booked viewing and an offer on the table. Alongside it: what an experienced agent would notice.</p>
+      <p class="fi"><span data-show="neutral sg">A WhatsApp test chat with our prototype, from the first question to a booked viewing. Alongside it: what an experienced agent would notice.</span><span data-show="dubai">An example Dubai off-plan enquiry, from the first question to a booked viewing. Alongside it: what an experienced agent would notice.</span></p>
     </div>
 
-    <div class="proof">
+    <!-- Singapore (also neutral): transcribed from the WhatsApp test chat in assets/work/agent-whatsapp-sg.jpg -->
+    <div class="proof" data-show="neutral sg">
       <div class="phone fi">
-        <img src="assets/work/agent-chat-1.jpg" alt="Chat screenshot: the buyer asks if the unit is available, the agent replies with tenure, size, price, MRT, schools and two viewing times, then qualifies a family of four upgrading from an HDB and works out PR stamp duty in two scenarios" width="736" height="1178" loading="lazy">
-        <img src="assets/work/agent-chat-2.jpg" alt="Chat screenshot continued: the agent holds the asking price, takes a $2.1m offer to pass to the owner, and confirms a viewing booking" width="736" height="630" loading="lazy">
+        <div class="chat" aria-label="WhatsApp test chat: a buyer asks about a Punggol 4-room flat and books a viewing">
+          <div class="chat-head">
+            <span class="chat-av" aria-hidden="true">J</span>
+            <div><b>Joshua Property Agent</b><small>Replies by Everrun</small></div>
+            <span class="live">Online</span>
+          </div>
+          <div class="chat-body">
+            <div class="bub out">Hi, is the Punggol 4-room still available?<time>4:43 pm</time></div>
+            <div class="bub in">Hi, yes, the Punggol Field 4-room is still available, asking S$650k. It's a corner unit on the 14th floor with an unblocked view over Punggol Waterway, north-south facing, and about 89 years of lease left. The kitchen and both bathrooms were renovated in 2022; Oasis LRT is about a 5-minute walk, with Oasis Terraces nearby for groceries and food. One timing point upfront: the seller needs a 3-month extension after completion, so it won't be an immediate move-in. Is this for your own stay?<time>4:43 pm</time></div>
+            <div class="bub out">It's for me and my wife, we both WFH. We're selling our 3-room in Sengkang.<time>4:44 pm</time></div>
+            <div class="bub in">You and your wife could each set up a separate WFH room here. If you're using proceeds from your Sengkang sale, we'd need to line up the purchase timing with your sale. The seller's 3-month extension after completion also means you'll need to plan for the time before you can move in. Have you started marketing your 3-room, or are you still planning the sale?<time>4:44 pm</time></div>
+            <div class="bub out">Which floor is it on? Any renovation needed?<time>4:45 pm</time></div>
+            <div class="bub in">It's on the 14th of 16 floors. The kitchen and both bathrooms were renovated in 2022, and the bedrooms have built-in wardrobes. I wouldn't want to say no work is needed without you seeing the condition and checking how the rooms would work for both your WFH setups. Are you both free to view this Sat 12 Dec at 12pm?<time>4:45 pm</time></div>
+            <div class="bub out">Ok can, see you then<time>4:46 pm</time></div>
+            <div class="bub in">See you and your wife this Sat 12 Dec at 12pm for the Punggol Field viewing. I'll send you the exact meeting point before then.<time>4:46 pm</time></div>
+          </div>
+          <div class="chat-foot">Transcribed from a WhatsApp test chat. <a href="assets/work/agent-whatsapp-sg.jpg" target="_blank" rel="noopener">See the screenshot</a></div>
+        </div>
       </div>
 
       <ol class="notes">
-        <li class="fi"><h3>Answers, then asks for the viewing.</h3><p>Everything a buyer wants in the first reply: tenure, layout, price, MRT, schools and why this unit is good. Then two real times, taken from the agent's free calendar slots.</p></li>
-        <li class="fi"><h3>Honest, then qualifies.</h3><p>It doesn't oversell a 2-bed to a family of four. Then it asks the two questions that decide an upgrader's timeline: is the MOP done, and are they selling first?</p></li>
-        <li class="fi"><h3>Does the maths both ways.</h3><p>A PR upgrader pays very different ABSD depending on whether the HDB is sold first: 5% or 30%. It gives both figures, marks them as estimates and keeps qualifying.</p></li>
-        <li class="fi"><h3>Holds the price.</h3><p>It never guesses or reveals the owner's bottom line. It asks for the buyer's number instead.</p></li>
-        <li class="fi"><h3>Takes the offer, passes it on.</h3><p>The offer is logged and flagged to the agent straight away. Negotiation stays with a person.</p></li>
-        <li class="fi"><h3>Books it.</h3><p>The viewing goes into the agent's calendar and the buyer gets a one-line confirmation, with the offer in it.</p></li>
+        <li class="fi"><h3>Answers everything in the first reply.</h3><p>Price, floor, view, facing, remaining lease, what's been renovated, the nearest LRT and where to shop. The buyer doesn't have to drag it out of anyone.</p></li>
+        <li class="fi"><h3>Flags the catch upfront.</h3><p>The seller needs a 3-month extension after completion. It says so before the buyer has to ask, then checks whether it's for their own stay.</p></li>
+        <li class="fi"><h3>Thinks about their timeline.</h3><p>They're selling a 3-room in Sengkang, so the purchase has to line up with the sale, and the extension means a gap before they can move in. It asks where the sale is up to.</p></li>
+        <li class="fi"><h3>Doesn't oversell.</h3><p>"Any renovation needed?" gets the facts: kitchen and bathrooms done in 2022, built-in wardrobes. Not a promise that no work is needed.</p></li>
+        <li class="fi"><h3>Asks for the viewing.</h3><p>A real time, taken from the agent's free calendar slots, tied to what this couple needs to check: whether the rooms work for two WFH setups.</p></li>
+        <li class="fi"><h3>Books it.</h3><p>The viewing goes into the agent's calendar and the buyer gets a short confirmation, with the meeting point to follow.</p></li>
       </ol>
     </div>
-    <p class="convo-src fi">Test conversation with our prototype. Stamp duty figures are estimates.</p>
+
+    <!-- Dubai: illustrative example, not a real conversation. Figures come from DUBAI_FACTS in assets/site.js.
+         TODO: replace this example with your Dubai WhatsApp test-chat screenshot when you have it. -->
+    <div class="proof" data-show="dubai">
+      <div class="phone fi">
+        <div class="chat" aria-label="Example conversation: a buyer asks about an off-plan 1-bed in JVC and books a viewing">
+          <div class="chat-head">
+            <span class="chat-av" aria-hidden="true">A</span>
+            <div><b>Alex &middot; Property Consultant</b><small>Replies by Everrun</small></div>
+            <span class="live">Online</span>
+          </div>
+          <div class="chat-body">
+            <div class="bub out">Hi, is the 1-bed in JVC still available?<time>8:02 pm</time></div>
+            <div class="bub in">Hi, yes, it's still available. It's an off-plan 1-bed, <span data-fact="jvcSize"></span> sqft with a balcony facing the park, asking <span data-fact="jvcPrice"></span>. Handover is expected in <span data-fact="jvcHandover"></span>, and the developer's payment plan is <span data-fact="jvcPaymentPlan"></span>. I can show you the show apartment Wed at 7pm or Sat at 10:30am. Would either suit you?<time>8:02 pm</time></div>
+            <div class="bub out">Sat could work. Would it get me a Golden Visa?<time>8:03 pm</time></div>
+            <div class="bub in">At <span data-fact="jvcPrice"></span> it's below the <span data-fact="goldenVisaMin"></span> property value needed for the 10-year Golden Visa, so I wouldn't buy it for that. If the visa matters to you, I can suggest units above that level. Will you be paying cash or with a mortgage?<time>8:03 pm</time></div>
+            <div class="bub out">Cash. What do I pay on top of the price?<time>8:04 pm</time></div>
+            <div class="bub in">The main extra is the DLD transfer fee of <span data-fact="dldFee"></span>, about <span data-fact="jvcDldAmount"></span> here, plus smaller registration fees. On off-plan the agency fee is <span data-fact="offPlanAgencyFee"></span>, so I'll confirm it for this one. You'd pay <span data-fact="jvcBookingPct"></span>, about <span data-fact="jvcBookingAmount"></span>, on booking and the rest in stages up to handover. These are estimates; the developer confirms the final figures.<time>8:04 pm</time></div>
+            <div class="bub out">What rental yield would I get?<time>8:05 pm</time></div>
+            <div class="bub in">I can't promise a yield on a unit that isn't built yet. I can send you recent rents for similar 1-beds in JVC so you can judge for yourself. Is this one to rent out, or to live in later?<time>8:05 pm</time></div>
+            <div class="bub out">To rent out. Let's do Sat 10:30.<time>8:05 pm</time></div>
+            <div class="bub in">You're booked to see the show apartment on Sat at 10:30am. I'll send the location and the full payment schedule before then.<time>8:05 pm</time></div>
+          </div>
+          <div class="chat-foot">Example conversation. Listing and figures are illustrative.</div>
+        </div>
+      </div>
+
+      <div>
+        <ol class="notes">
+          <li class="fi"><h3>Answers, then asks for the viewing.</h3><p>Price in AED, size in sqft, the view, the handover date and the developer's payment plan, all in the first reply. Then two real times from the agent's free calendar slots.</p></li>
+          <li class="fi"><h3>Honest about the Golden Visa.</h3><p>At <span data-fact="jvcPrice"></span> the unit is below the <span data-fact="goldenVisaMin"></span> usually needed, so it says so instead of letting the buyer assume. Then it asks: cash or mortgage?</p></li>
+          <li class="fi"><h3>Explains costs: DLD transfer fee, agency fee, payment plan.</h3><p>It works out the <span data-fact="dldFee"></span> DLD transfer fee in AED, explains that on off-plan the developer usually pays the agency fee, and it checks per project (on a resale it's typically <span data-fact="agencyFeeResale"></span> plus VAT), and what's due at booking. All marked as estimates.</p></li>
+          <li class="fi"><h3>Doesn't promise a yield.</h3><p>It won't quote a return it can't stand behind. It offers recent rents for similar units instead, and asks whether the buyer is an investor or an end-user.</p></li>
+          <li class="fi"><h3>Books it.</h3><p>The viewing goes into the agent's calendar and the buyer gets a one-line confirmation.</p></li>
+          <li class="fi"><h3>Hands you a qualified lead.</h3><p>The agent gets a short lead card: cash buyer, investor, JVC 1-bed, viewing on Saturday. Negotiation stays with a person.</p></li>
+        </ol>
+        <!-- TODO: confirm the agent is set up for rental enquiries (cheques, deposit, Ejari) before publishing this note. -->
+        <p class="rent-note fi"><b>Renting instead?</b> Tenant enquiries get the same treatment: annual rent in AED, how many cheques the landlord accepts (<span data-fact="rentCheques"></span> is typical), the security deposit and what's needed for <span data-fact="tenancyRegistration"></span> registration. Then it books the viewing.</p>
+      </div>
+    </div>
+
+    <p class="convo-src fi"><span data-show="sg">Test chat with our prototype, transcribed from WhatsApp.</span><span data-show="neutral">Singapore test chat with our prototype, transcribed from WhatsApp. <button type="button" class="mkt-link" data-set-market="dubai">See a Dubai example &rarr;</button></span><span data-show="dubai">Example conversation, not a real buyer. Listing details and fees are illustrative estimates.</span></p>
   </div>
 </section>
 
@@ -300,12 +415,38 @@
       </ol>
       <ol class="points fi" start="5" style="counter-reset: pt 4">
         <li><b>You can take over at any time.</b> Step into any chat whenever you want, and the AI stops replying to that buyer until you hand it back.</li>
-        <li><b>Sensitive topics come to you.</b> Offers, co-broke terms, complaints and anything legal are passed straight to you.</li>
+        <li><b>Sensitive topics come to you.</b> Offers, <span data-show="neutral">commission splits with other agents</span><span data-show="sg">co-broke terms</span><span data-show="dubai">agent-to-agent split terms</span>, complaints and anything legal are passed straight to you.</li>
         <li><b>Everything is on record.</b> Every message in and out is saved to your own sheet, so you can see exactly what was said and when.</li>
         <li><b>Your setup is separate.</b> Every agent runs on their own copy, with their own listings and calendar. A problem elsewhere never touches yours.</li>
       </ol>
     </div>
     <p class="convo-src fi"><a class="link" href="work.html#agent">Technical write-up, with the workflow &rarr;</a></p>
+  </div>
+</section>
+
+<section id="agencies" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="fi">
+        <p class="label">For agencies</p>
+        <h2>One agent, or the <span class="serif">whole agency</span></h2>
+      </div>
+      <p class="fi">Running a team? We set it up around how your agency already works, so your agents don't have a new app to learn.</p>
+    </div>
+    <div class="fs-grid">
+      <ol class="points fi">
+        <!-- TODO: only per-agent setups exist today. A shared agency number is not built yet. -->
+        <li><b>One setup per agent, or one shared number.</b> Each agent can have their own AI on their own WhatsApp, or the agency can run one number for every enquiry.</li>
+        <!-- TODO: lead routing between agents is not built yet. -->
+        <li><b>Leads go to the right agent.</b> On a shared number, each enquiry goes to the agent who handles that listing, with the chat so far.</li>
+      </ol>
+      <ol class="points fi" start="3" style="counter-reset: pt 2">
+        <!-- TODO: a cross-agent owner view is not built yet. Today each agent's chats are saved to their own sheet. -->
+        <li><b>The owner sees every conversation.</b> Every chat across the team in one place, and the owner can step in on any of them.</li>
+        <!-- TODO: there is no direct portal integration. This only covers portal enquiries that arrive on WhatsApp. Portal lead forms and email enquiries are not connected. -->
+        <li><b>Works with the enquiries you already get.</b> Buyers who message you on WhatsApp from your <span data-show="neutral">PropertyGuru, Property Finder or Bayut</span><span data-show="sg">PropertyGuru</span><span data-show="dubai">Property Finder and Bayut</span> listings are answered the same way.</li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -319,8 +460,8 @@
       <p class="fi" style="color:var(--on-night-muted)">We do the setup. You give us what's already on your phone, and we'll quote at the end of the first call.</p>
     </div>
     <ol class="steps">
-      <li class="fi"><span class="when">Day 1</span><h3>Demo</h3><p>A 20-minute call. Send us one of your listings and we'll show you the agent handling buyer questions about it.</p></li>
-      <li class="fi"><span class="when">Week 1</span><h3>Build</h3><p>You send your listings (PropertyGuru links are fine), 10 to 20 of your real WhatsApp messages and your rules. We set it up to sound like you.</p></li>
+      <li class="fi"><span class="when">Day 1</span><h3>Demo</h3><p>A 20-minute demo on Zoom or WhatsApp call, any time zone. Send us one of your listings and we'll show you the agent handling buyer questions about it.</p></li>
+      <li class="fi"><span class="when">Week 1</span><h3>Build</h3><p>You send your listings (<span data-show="neutral">portal links</span><span data-show="sg">PropertyGuru links</span><span data-show="dubai">Property Finder or Bayut links</span> are fine), 10 to 20 of your real WhatsApp messages and your rules. We set it up to sound like you.</p></li>
       <li class="fi"><span class="when">Week 2</span><h3>Go live</h3><p>You test it with your hardest buyer questions until you're happy. Then it goes live, and we keep tuning it from real chats.</p></li>
     </ol>
   </div>
@@ -362,10 +503,10 @@
   <div class="wrap cta-inner">
     <h2 class="fi">See it answer <span class="serif">your</span> listing.</h2>
     <div class="fi">
-      <p>Send us one of your listings. On a free 20-minute demo, we'll show you the agent handling buyer questions about it, from the first message to a booked viewing.</p>
+      <p>Send us one of your listings. On a free 20-minute demo, on Zoom or a WhatsApp call in your time zone, we'll show you the agent handling buyer questions about it, from the first message to a booked viewing.</p>
       <div class="actions">
-        <a href="https://wa.me/6590183930?text=Hi%20Everrun%2C%20I%27m%20a%20property%20agent%20and%20I%27d%20like%20a%20demo%20of%20the%20AI%20agent." class="btn btn-gold">WhatsApp us <span class="arr">&rarr;</span></a>
-        <a href="mailto:witheverrun@gmail.com?subject=Demo%20of%20the%20Everrun%20property%20agent" class="btn btn-ghost">Email us</a>
+        <a href="https://wa.me/6589771923?text=Hi%20Everrun%2C%20I%27m%20a%20property%20agent%20and%20I%27d%20like%20a%20demo%20of%20the%20AI%20agent." data-wa class="btn btn-gold">WhatsApp us <span class="arr">&rarr;</span></a>
+        <a href="mailto:joshua@witheverrun.com?subject=Demo%20of%20the%20Everrun%20property%20agent" class="btn btn-ghost">Email us</a>
       </div>
     </div>
   </div>
@@ -376,13 +517,14 @@
     <div class="ft-grid">
       <div class="ft-brand">
         <a href="#" class="wordmark">everrun<span class="wm-dot">.</span></a>
-        <p>AI agents for Singapore property agents.</p>
+        <p>AI agents for property agents in Singapore and Dubai.</p>
       </div>
       <div class="ft-col">
         <h4>Explore</h4>
         <ul>
           <li><a href="#conversation">See it work</a></li>
           <li><a href="#failsafes">Failsafes</a></li>
+          <li><a href="#agencies">For agencies</a></li>
           <li><a href="#projects">Other projects</a></li>
           <li><a href="work.html">All case studies</a></li>
         </ul>
@@ -390,18 +532,18 @@
       <div class="ft-col">
         <h4>Contact</h4>
         <ul>
-          <li><a href="https://wa.me/6590183930">WhatsApp +65 9018 3930</a></li>
-          <li><a href="mailto:witheverrun@gmail.com">witheverrun@gmail.com</a></li>
+          <li><a href="https://wa.me/6589771923">WhatsApp +65 8977 1923</a></li>
+          <li><a href="mailto:joshua@witheverrun.com">joshua@witheverrun.com</a></li>
         </ul>
       </div>
     </div>
     <div class="ft-base">
       <span>&copy; 2026 Everrun. All rights reserved.</span>
-      <span>Singapore</span>
+      <span>Based in Singapore. Serving agents in Singapore and Dubai.</span>
     </div>
   </div>
 </footer>
 
-<script src="assets/site.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
 </body>
 </html>

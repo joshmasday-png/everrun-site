@@ -63,7 +63,7 @@ footer .wordmark { color: #ffffff; }
 .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
 .nav-links a {
   text-decoration: none; font-size: 13px; font-weight: 550; color: var(--ink-2);
-  text-transform: uppercase; letter-spacing: 0.08em;
+  text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap;
   transition: color 0.15s;
 }
 .nav-links a.nav-cta { text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; }
@@ -205,7 +205,7 @@ footer .wordmark small { color: var(--gold-lt); font-size: 9.5px; }
   .ft-grid { grid-template-columns: 1fr 1fr; }
   .ft-brand { grid-column: 1 / -1; }
 }
-@media (max-width: 860px) {
+@media (max-width: 1180px) {
   .nav-toggle { display: block; }
   .nav-links {
     position: absolute; top: 68px; left: 0; right: 0;
@@ -277,4 +277,44 @@ footer .wordmark small { color: var(--gold-lt); font-size: 9.5px; }
   .chat-body { padding: 14px; }
   .bub { max-width: 92%; font-size: 14px; }
   .card-lead { margin: 0 14px 14px; }
+}
+
+/* ---- MARKET SWITCH (Singapore | Dubai) ---- */
+/* Content written per market carries data-show="neutral", "sg", "dubai" (or several, space-separated).
+   <html data-market> is set by the inline script in <head>. Without it, the neutral version shows. */
+html:not([data-market]) [data-show]:not([data-show~="neutral"]),
+html[data-market="neutral"] [data-show]:not([data-show~="neutral"]),
+html[data-market="sg"] [data-show]:not([data-show~="sg"]),
+html[data-market="dubai"] [data-show]:not([data-show~="dubai"]) { display: none !important; }
+
+.mkt {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  border-radius: 999px; border: 1px solid var(--rule); flex-shrink: 0;
+}
+.mkt button {
+  font-family: var(--ff-d); font-weight: 550; font-size: 12px; line-height: 1;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2);
+  background: none; border: 0; cursor: pointer; padding: 8px 11px; border-radius: 999px;
+  transition: background 0.15s, color 0.15s;
+}
+.mkt button:hover { color: var(--gold); }
+.mkt button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.mkt-sep { font-size: 12px; color: var(--muted); opacity: 0.5; }
+.mkt .abbr { display: none; }
+.nav-inner .mkt { margin-left: auto; }
+.on-night .mkt { border-color: rgba(233,231,225,0.22); }
+.on-night .mkt button { color: #E9E7E1; }
+.on-night .mkt button:hover { color: var(--gold-lt); }
+.on-night .mkt button[aria-pressed="true"] { background: var(--gold-lt); color: var(--ink); }
+.on-night .mkt-sep { color: var(--on-night-muted); }
+.mkt-link {
+  background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--gold-lt);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+@media (max-width: 1180px) { .nav-inner { gap: 12px; } }
+@media (min-width: 1181px) and (max-width: 1320px) { .nav-links { gap: 24px; } }
+@media (max-width: 420px) {
+  .nav-inner .mkt button { padding: 8px 9px; font-size: 11.5px; }
+  .nav-inner .mkt .full { display: none; }
+  .nav-inner .mkt .abbr { display: inline; }
 }
