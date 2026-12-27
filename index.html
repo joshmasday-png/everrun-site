@@ -32,6 +32,16 @@
     } catch (e) {}
     if (m !== 'sg' && m !== 'dubai') m = 'neutral';
     document.documentElement.setAttribute('data-market', m);
+    // Keep the address bar in step with what's shown: ?market=sg or ?market=dubai, none for neutral
+    // (the same format the Singapore | Dubai switch writes).
+    try {
+      var u = new URL(location.href);
+      var want = m === 'neutral' ? null : m;
+      if (u.searchParams.get('market') !== want) {
+        if (want) u.searchParams.set('market', want); else u.searchParams.delete('market');
+        history.replaceState(null, '', u);
+      }
+    } catch (e) {}
   })();
 </script>
 <link rel="icon" href="assets/favicon.ico?v=6" sizes="any">
@@ -561,6 +571,6 @@
 </footer>
 
 <script src="assets/site.js?v=5"></script>
-<script src="assets/chat-widget.js?v=3"></script>
+<script src="assets/chat-widget.js?v=4"></script>
 </body>
 </html>

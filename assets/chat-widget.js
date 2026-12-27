@@ -17,28 +17,28 @@
   var SLOW_HINT_MS = 8000;
 
   var GREETING = "Hi! I'm a demo property agent with fictional Singapore and Dubai listings. Ask me anything, like prices, fees or booking a viewing.";
-  var SUGGESTIONS = [
-    'What can I buy in Dubai with AED 1.2M for rental income?',
-    'Which properties qualify for a Dubai Golden Visa?',
-    "I'm a first-time HDB buyer, what's the Sengkang 4-room like?",
-    'Can I book a viewing this weekend?'
-  ];
-  // Used instead when the page URL has ?market=dubai.
-  var SUGGESTIONS_DUBAI = [
-    'What can I buy in Dubai with AED 1.2M for rental income?',
-    'Which properties qualify for a Dubai Golden Visa?',
-    'What fees do I pay on top of the price in Dubai?',
-    'Can I book a viewing this weekend?'
-  ];
+  // Suggestion chips per market. Each one is about a listing in that market's tab.
+  var SUGGESTIONS = {
+    sg: [
+      "I'm a first-time HDB buyer, what's the Sengkang 4-room like?",
+      'Which condos do you have under S$1.5M?',
+      'What fees do I pay on top of the price in Singapore?',
+      'Can I book a viewing this weekend?'
+    ],
+    dubai: [
+      'What can I buy in Dubai with AED 1.2M for rental income?',
+      'Which properties qualify for a Dubai Golden Visa?',
+      'What fees do I pay on top of the price in Dubai?',
+      'Can I book a viewing this weekend?'
+    ]
+  };
 
-  // Dubai only when the URL says so (?market=dubai, or ?market=uae like the rest of the site).
-  // A saved market choice doesn't count: Singapore is the default.
-  var URL_DUBAI = (function () {
-    try {
-      var m = (new URLSearchParams(location.search).get('market') || '').toLowerCase();
-      return m === 'dubai' || m === 'uae';
-    } catch (e) { return false; }
-  })();
+  // The widget follows the market the page is showing (<html data-market>, set from
+  // ?market=, else the visitor's saved choice, and by the Singapore | Dubai switch).
+  // Anything other than Dubai, including the neutral default, means Singapore.
+  function pageMarket() {
+    return document.documentElement.getAttribute('data-market') === 'dubai' ? 'dubai' : 'sg';
+  }
 
   // Fictional demo listings (the same ones the demo agent knows about).
   var MARKETS = [
@@ -249,7 +249,7 @@
 
   function buildChips() {
     var wrap = el('div', 'ew-chips');
-    (URL_DUBAI ? SUGGESTIONS_DUBAI : SUGGESTIONS).forEach(function (s) {
+    SUGGESTIONS[pageMarket()].forEach(function (s) {
       var c = el('button', 'ew-chip', s);
       c.type = 'button';
       c.disabled = busy;
@@ -303,8 +303,7 @@
     list.id = 'ew-list-panel';
     list.setAttribute('role', 'tabpanel');
 
-    // Singapore first, unless the URL has ?market=dubai.
-    var current = URL_DUBAI ? 'dubai' : 'sg';
+    var current = pageMarket();
     var tabBtns = {};
     function showTab(key) {
       current = key;
@@ -341,7 +340,21 @@
 
     wrap.appendChild(toggle);
     wrap.appendChild(body);
-    return { wrap: wrap, toggle: toggle, body: body };
+    return { wrap: wrap, toggle: toggle, body: body, showTab: showTab };
+  }
+
+  // When the visitor flips the site's Singapore | Dubai switch, switch the chips and listings too.
+  function syncMarket() {
+    var m = pageMarket();
+    if (listings) listings.showTab(m);
+    if (chipsNode) {
+      var fresh = buildChips();
+      chipsNode.replaceWith(fresh);
+      chipsNode = fresh;
+    }
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(syncMarket).observe(document.documentElement, { attributes: true, attributeFilter: ['data-market'] });
   }
 
   function setListingsOpen(openIt) {
