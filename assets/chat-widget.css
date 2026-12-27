@@ -198,6 +198,20 @@
 .ew-send:hover:not(:disabled) { background: #DDBF86; }
 .ew-send:disabled { opacity: 0.45; cursor: default; }
 
+.ew-why { flex-shrink: 0; padding: 0 16px 6px; text-align: center; }
+.ew-why-btn {
+  background: none; border: 0; padding: 2px 0; cursor: pointer;
+  font-size: 12px; font-weight: 550; line-height: 1.3; color: var(--ew-gold-lt);
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(210,176,114,0.5);
+}
+.ew-why-btn:hover { text-decoration-color: var(--ew-gold-lt); }
+.ew-why-text {
+  margin: 6px 0 2px; padding: 9px 12px; text-align: left; border-radius: 10px;
+  background: rgba(233,231,225,0.06); border: 1px solid var(--ew-rule);
+  font-size: 12.5px; line-height: 1.45; color: var(--ew-on-night);
+}
+.ew-why-text[hidden] { display: none; }
+
 .ew-foot {
   margin: 0; padding: 0 16px 12px; flex-shrink: 0; text-align: center;
   font-family: var(--ew-ff-m); font-size: 10.5px; line-height: 1.4; color: #6E7584;

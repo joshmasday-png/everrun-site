@@ -14,7 +14,8 @@
   var MAX_LEN = 500;
   var TIMEOUT_MS = 90000;
   var BUBBLE_GAP_MS = 800;
-  var SLOW_HINT_MS = 8000;
+  var WAIT_NOTE = 'Checking the listings, writing a reply, then double-checking it before sending. Usually 10\u201330 seconds.';
+  var WHY_WAIT = "Like a careful agent, it reads the whole chat, looks up the listing details, and a second AI checks every reply for wrong prices or made-up facts before it's sent. Fast enough for buyers, and it never guesses.";
 
   var GREETING = "Hi! I'm a demo property agent with fictional Singapore and Dubai listings. Ask me anything, like prices, fees or booking a viewing.";
   // Suggestion chips per market. Each one is about a listing in that market's tab.
@@ -211,11 +212,28 @@
   form.appendChild(input);
   form.appendChild(sendBtn);
 
+  // "Why the wait?" link under the chat box, with the explanation it opens.
+  var why = el('div', 'ew-why');
+  var whyBtn = el('button', 'ew-why-btn', 'Why the wait?');
+  whyBtn.type = 'button';
+  whyBtn.setAttribute('aria-expanded', 'false');
+  whyBtn.setAttribute('aria-controls', 'ew-why-text');
+  var whyText = el('p', 'ew-why-text', WHY_WAIT);
+  whyText.id = 'ew-why-text';
+  whyText.hidden = true;
+  whyBtn.addEventListener('click', function () {
+    whyText.hidden = !whyText.hidden;
+    whyBtn.setAttribute('aria-expanded', String(!whyText.hidden));
+  });
+  why.appendChild(whyBtn);
+  why.appendChild(whyText);
+
   var foot = el('p', 'ew-foot', 'Demo only. Listings are fictional. Chats are deleted after 24 hours.');
 
   panel.appendChild(head);
   panel.appendChild(log);
   panel.appendChild(form);
+  panel.appendChild(why);
   panel.appendChild(foot);
   root.appendChild(launch);
   root.appendChild(panel);
@@ -226,7 +244,6 @@
   var gen = 0;            // bumped by "New chat" so late replies to an old chat are dropped
   var controller = null;
   var typingNode = null;
-  var slowTimer = null;
   var chipsNode = null;
   var listings = null;    // { wrap, toggle, body } of the "See demo listings" block
   var isOpen = false;
@@ -391,7 +408,8 @@
     scrollDown();
   }
 
-  function showTyping() {
+  // withNote: true while waiting for the server (not in the short gaps between bubbles).
+  function showTyping(withNote) {
     if (typingNode) return;
     typingNode = el('div', 'ew-msg ew-agent ew-typing');
     typingNode.setAttribute('role', 'status');
@@ -400,18 +418,12 @@
     dots.setAttribute('aria-hidden', 'true');
     for (var i = 0; i < 3; i++) dots.appendChild(el('span'));
     typingNode.appendChild(dots);
+    if (withNote) typingNode.appendChild(el('small', 'ew-slow', WAIT_NOTE));
     log.appendChild(typingNode);
     scrollDown();
-    clearTimeout(slowTimer);
-    slowTimer = setTimeout(function () {
-      if (!typingNode) return;
-      typingNode.appendChild(el('small', 'ew-slow', 'Thinking. This can take up to 30 seconds.'));
-      scrollDown();
-    }, SLOW_HINT_MS);
   }
 
   function hideTyping() {
-    clearTimeout(slowTimer);
     if (typingNode) { typingNode.remove(); typingNode = null; }
   }
 
@@ -459,7 +471,7 @@
     setListingsOpen(false); // fold the listings away so the reply is in view
     addMessage('user', text);
     setBusy(true);
-    showTyping();
+    showTyping(true);
 
     var myGen = gen;
     controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
