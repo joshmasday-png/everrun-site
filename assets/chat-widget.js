@@ -26,7 +26,7 @@
       'Can I book a viewing this weekend?'
     ],
     dubai: [
-      'What can I buy in Dubai with AED 1.2M for rental income?',
+      'What can I buy in Dubai with AED 1.1M for rental income?',
       'Which properties qualify for a Dubai Golden Visa?',
       'What fees do I pay on top of the price in Dubai?',
       'Can I book a viewing this weekend?'
