@@ -23,6 +23,22 @@
     "I'm a first-time HDB buyer, what's the Sengkang 4-room like?",
     'Can I book a viewing this weekend?'
   ];
+  // Used instead when the page URL has ?market=dubai.
+  var SUGGESTIONS_DUBAI = [
+    'What can I buy in Dubai with AED 1.2M for rental income?',
+    'Which properties qualify for a Dubai Golden Visa?',
+    'What fees do I pay on top of the price in Dubai?',
+    'Can I book a viewing this weekend?'
+  ];
+
+  // Dubai only when the URL says so (?market=dubai, or ?market=uae like the rest of the site).
+  // A saved market choice doesn't count: Singapore is the default.
+  var URL_DUBAI = (function () {
+    try {
+      var m = (new URLSearchParams(location.search).get('market') || '').toLowerCase();
+      return m === 'dubai' || m === 'uae';
+    } catch (e) { return false; }
+  })();
 
   // Fictional demo listings (the same ones the demo agent knows about).
   var MARKETS = [
@@ -233,7 +249,7 @@
 
   function buildChips() {
     var wrap = el('div', 'ew-chips');
-    SUGGESTIONS.forEach(function (s) {
+    (URL_DUBAI ? SUGGESTIONS_DUBAI : SUGGESTIONS).forEach(function (s) {
       var c = el('button', 'ew-chip', s);
       c.type = 'button';
       c.disabled = busy;
@@ -287,8 +303,8 @@
     list.id = 'ew-list-panel';
     list.setAttribute('role', 'tabpanel');
 
-    // Start on the market the visitor picked on the site, else Singapore.
-    var current = document.documentElement.getAttribute('data-market') === 'dubai' ? 'dubai' : 'sg';
+    // Singapore first, unless the URL has ?market=dubai.
+    var current = URL_DUBAI ? 'dubai' : 'sg';
     var tabBtns = {};
     function showTab(key) {
       current = key;
